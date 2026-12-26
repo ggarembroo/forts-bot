@@ -1,5 +1,6 @@
 # FortsBot: Behavior-Tree Macro-Strategy AI
 
+[![CI](https://github.com/ggarembroo/forts-bot/actions/workflows/ci.yml/badge.svg)](https://github.com/ggarembroo/forts-bot/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An open-source, modular, hardcoded macro-strategy bot for the 2D physics-based game **Forts**.
@@ -88,6 +89,7 @@ forts-bot/
 │   └── analyze_models.py    # Inspect training metadata / confidence stats
 ├── tests/test_smoke.py      # Smoke tests (no Tesseract / no game needed)
 ├── requirements.txt         # Python dependencies (derived from real imports)
+├── .github/workflows/ci.yml # GitHub Actions CI
 ├── LICENSE                  # MIT
 └── README.md
 ```
@@ -168,19 +170,21 @@ pip install -r requirements.txt
 
 ---
 
-## ✅ Tests
+## ✅ Tests & CI
 
-Smoke tests cover the pure parts that do not need Tesseract, the game window, a GPU or Windows APIs:
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push/PR to `main` (Python 3.10 and 3.12):
+
+1. `python -m py_compile *.py yolo_test/*.py tests/*.py` — byte-compile check for every script.
+2. `python -m unittest discover -s tests -v` — smoke tests for the behavior-tree primitives, `GameState` defaults and `preprocess_roi` (OpenCV only; no Tesseract, no game window, no GPU, no Windows APIs).
+
+Run the same checks locally:
 
 ```bash
-# byte-compile every script
 python -m py_compile *.py yolo_test/*.py tests/*.py
-
-# behavior tree, GameState defaults, preprocess_roi (needs numpy, opencv, mss)
 python -m unittest discover -s tests -v
 ```
 
-There are **no automated end-to-end tests** for the real game loop: it needs Windows, Tesseract, a Forts window and synthetic input. Treat changes to ROIs, coordinates and the behavior tree as manual-test-only.
+There are **no automated end-to-end tests** for the real game loop: it needs Windows, Tesseract, a Forts window and synthetic input, which CI cannot provide. Treat changes to ROIs, coordinates and the behavior tree as manual-test-only.
 
 ---
 
