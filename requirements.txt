@@ -1,0 +1,24 @@
+# FortsBot runtime dependencies.
+# Package list is derived from the actual imports in this repository.
+# The original project shipped no lock file, so versions below are minimums,
+# not a tested lock. Run `pip freeze > requirements.lock.txt` after installing
+# if you need a reproducible environment.
+
+# --- Screen capture + OCR (state_reader.py, dataset_capture.py) ---
+mss>=9.0.1
+numpy>=1.24
+opencv-python>=4.8
+pytesseract>=0.3.10
+# NOTE: requires the Tesseract-OCR CLI to be installed separately (see README).
+
+# --- Input simulation (builder.py, forts_repair_bot.py, main.py) ---
+pyautogui>=0.9.54
+pydirectinput>=1.0.4
+keyboard>=0.13.5
+
+# --- YOLO vision (state_reader.py, yolo_test/*.py) ---
+# ultralytics pulls torch, opencv and numpy. yolo_test/analyze_models.py also
+# imports torch directly, so torch arrives transitively through ultralytics.
+# Optional at runtime: if YOLO fails to load, state_reader falls back to
+# OCR-only mode.
+ultralytics>=8.0.0

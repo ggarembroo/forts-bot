@@ -4,6 +4,7 @@ __pycache__/
 
 # Virtual environment
 .venv/
+venv/
 
 # Logs
 *.log
@@ -15,3 +16,5 @@ debug_*.png
 dataset/
 yolo_test/test_imaige/
 yolo_test/*_test/
+yolo_test/best_test/
+yolo_test/*_detected.png
